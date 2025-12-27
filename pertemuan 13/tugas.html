@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Daftar Tugas Kuliah</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ff6b35 0%, #f77737 100%);
+      background-attachment: fixed;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.15"/><circle cx="20" cy="80" r="0.5" fill="white" opacity="0.15"/><circle cx="80" cy="20" r="0.5" fill="white" opacity="0.15"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    h2 {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(45deg, #fff, #f0f0f0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: none;
+      position: relative;
+      z-index: 2;
+      animation: fadeInDown 1s ease-out;
+    }
+
+    h2::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(45deg, #fff, #f0f0f0);
+      margin: 20px auto;
+      border-radius: 2px;
+      animation: expandWidth 1.5s ease-out;
+    }
+
+    p {
+      text-align: center;
+      max-width: 700px;
+      margin: 20px auto 40px;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      font-weight: 300;
+      text-shadow: none;
+      opacity: 0.95;
+      position: relative;
+      z-index: 2;
+      animation: fadeIn 1.2s ease-out;
+    }
+
+    .tugas-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto 40px;
+      position: relative;
+      z-index: 2;
+      animation: fadeInUp 1.4s ease-out;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transform: translateY(0);
+      padding: 30px 25px;
+      text-align: center;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, transparent 70%);
+      animation: rotate 15s linear infinite;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      border-color: rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+      background: linear-gradient(45deg, #fff, #f0f0f0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card p {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 20px;
+      line-height: 1.5;
+      font-weight: 300;
+      position: relative;
+      z-index: 2;
+      max-width: none;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(45deg, #ff6b35, #f77737);
+      color: white;
+      text-decoration: none;
+      padding: 12px 25px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, #f77737, #ff6b35);
+      transition: left 0.3s ease;
+      z-index: -1;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      border-color: rgba(255, 255, 255, 0.3);
+      text-decoration: none;
+      color: white;
+    }
+
+    .btn:hover::before {
+      left: 0;
+    }
+
+    .back-btn {
+      margin: 40px auto;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      animation: fadeIn 1.6s ease-out;
+    }
+
+    .back-btn .btn {
+      padding: 15px 35px;
+      font-size: 1rem;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes expandWidth {
+      from {
+        width: 0;
+      }
+      to {
+        width: 80px;
+      }
+    }
+
+    @keyframes rotate {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (max-width: 768px) {
+      h2 {
+        font-size: 2.2rem;
+      }
+
+      .tugas-container {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        width: 95%;
+      }
+
+      .card {
+        padding: 25px 20px;
+      }
+
+      .card h3 {
+        font-size: 1.2rem;
+      }
+
+      p {
+        font-size: 1rem;
+        padding: 0 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h2 {
+        font-size: 1.8rem;
+      }
+
+      .tugas-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .card {
+        padding: 20px 15px;
+      }
+
+      .card h3 {
+        font-size: 1.1rem;
+      }
+
+      .card p {
+        font-size: 0.95rem;
+      }
+
+      .btn {
+        padding: 10px 20px;
+        font-size: 0.85rem;
+      }
+
+      .back-btn .btn {
+        padding: 12px 25px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h2>Daftar Tugas Mata Kuliah Pemrograman Saya</h2>
+  <p>Berikut adalah beberapa tugas kuliah yang telah saya kerjakan selama masa perkuliahan. Klik tombol di bawah untuk melihat detail setiap tugas.</p>
+
+  <div class="tugas-container">
+    <div class="card">
+      <h3>Latihan 2</h3>
+      <p>Basic Tag HTML</p>
+      <a href="latihan2.html" class="btn">Lihat Latihan</a>
+    </div>
+    <div class="card">
+      <h3>Latihan 3</h3>
+      <p>Format Teks dan Karakter Khusus</p>
+      <a href="latihan3.html" class="btn">Lihat Latihan</a>
+    </div>
+    <div class="card">
+      <h3>Latihan 4</h3>
+      <p>Menampilkan Gambar, Suara, dan Video</p>
+      <a href="latihan4.html" class="btn">Lihat Latihan</a>
+    </div>
+    <div class="card">
+        <h3>Latihan 5</h3>
+        <p>Hyperlink</p>
+        <a href="latihan5.html" class="btn">Lihat Latihan</a>
+    </div>
+    <div class="card">
+        <h3>Latihan 6</h3>
+        <p>Bullet Numbering dan List</p>
+        <a href="latihan6.html" class="btn">Lihat Latihan</a>
+    </div>
+    <div class="card">
+        <h3>Latihan 7</h3>
+        <p>Tabel</p>
+        <a href="latihan7.html" class="btn">Lihat Latihan</a>
+    </div>
+    <div class="card">
+        <h3>Latihan 8</h3>
+        <p>Form</p>
+        <a href="latihan8.html" class="btn">Lihat Latihan</a>
+    </div>
+    <div class="card">
+        <h3>Latihan 9</h3>
+        <p>Frame</p>
+        <a href="latihan9.html" class="btn">Lihat Latihan</a>
+    </div>
+    <div class="card">
+      <h3>Latihan 10</h3>
+      <p>I Frame</p>
+      <a href="latihan10.html" class="btn">Lihat Latihan</a>
+    </div>
+    <div class="card">
+      <h3>Latihan 11</h3>
+      <p>CASCADING STYLE SHEET (CSS)</p>
+      <a href="latihan11.html" class="btn">Lihat Latihan</a>
+    </div>
+    <div class="card">
+      <h3>Latihan 12</h3>
+      <p>CLASS DALAM CASCADING STYLE SHEET</p>
+      <a href="latihan12.html" class="btn">Lihat Latihan</a>
+    </div>
+    <div class="card">
+      <h3>Latihan 13</h3>
+      <p>DIVISION (DIV)</p>
+      <a href="latihan13.html" class="btn">Lihat Latihan</a>
+    </div>
+    <div class="card">
+      <h3>Latihan 14</h3>
+      <p>PENGENALAN JAVA SCRIPT</p>
+      <a href="latihan14.html" class="btn">Lihat Latihan</a>
+    </div>
+    <div class="card">
+      <h3>Latihan 15</h3>
+      <p>DIALOG BOX</p>
+      <a href="latihan15.html" class="btn">Lihat Latihan</a>
+    </div>
+    <div class="card">
+      <h3>Latihan 16</h3>
+      <p>TIPE DATA DAN OPERATOR</p>
+      <a href="latihan16.html" class="btn">Lihat Latihan</a>
+    </div>
+    <div class="card">
+      <h3>Latihan 17</h3>
+      <p>STRUKTUR  KENDALI  DAN  LOOPING</p>
+      <a href="latihan17.html" class="btn">Lihat Latihan</a>
+    </div>
+    <div class="card">
+      <h3>Latihan 18</h3>
+      <p>FUNCTION DAN ARRAY</p>
+      <a href="latihan18.html" class="btn">Lihat Latihan</a>
+    </div>
+    
+  </div>
+
+  <div class="back-btn">
+    <a href="index.html" class="btn">Kembali ke Halaman Utama</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Tentang Web Ini</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    :root {
+      --primary: #FF6B35;
+      --secondary: #F77737;
+      --accent: #FF8C42;
+      --dark: #1A1A2E;
+      --light: #FFFFFF;
+      --glass: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: var(--light);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .gradient-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(255, 140, 66, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(119, 119, 55, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(255, 107, 53, 0.4) 0%, transparent 50%);
+      z-index: -1;
+    }
+
+    .about-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .about-container {
+      max-width: 1000px;
+      width: 100%;
+    }
+
+    .about-card {
+      background: rgba(26, 26, 46, 0.8);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 3rem;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .about-icon {
+      font-size: 4rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .about-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--light) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .about-subtitle {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.6;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Content Sections */
+    .content-section {
+      margin-bottom: 3rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      text-align: left;
+      position: relative;
+      padding-left: 1rem;
+    }
+
+    .section-title::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 4px;
+      height: 24px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .section-content {
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    /* Modern Features List */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .feature-icon {
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .feature-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--light);
+    }
+
+    .feature-description {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.95rem;
+    }
+
+    /* Tech Stack */
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin: 2rem 0;
+    }
+
+    .tech-item {
+      background: rgba(255, 140, 66, 0.2);
+      border: 1px solid var(--accent);
+      border-radius: 25px;
+      padding: 0.5rem 1.5rem;
+      color: var(--light);
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+
+    .tech-item:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Modern Buttons */
+    .btn-modern {
+      display: inline-block;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary-modern {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: var(--light);
+      box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
+    }
+
+    .btn-primary-modern:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(255, 107, 53, 0.4);
+      color: var(--light);
+    }
+
+    /* Back Button */
+    .back-section {
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .about-card {
+        padding: 2rem;
+      }
+
+      .about-title {
+        font-size: 2rem;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes rotate {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .about-card {
+        max-width: 95%;
+        padding: 35px 25px;
+      }
+
+      h2 {
+        font-size: 2rem;
+      }
+
+      h4 {
+        font-size: 1.2rem;
+      }
+
+      p {
+        font-size: 1rem;
+      }
+
+      ul {
+        max-width: 400px;
+      }
+
+      ul li {
+        font-size: 0.95rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .about-card {
+        padding: 25px 20px;
+        margin: 15px;
+      }
+
+      h2 {
+        font-size: 1.7rem;
+      }
+
+      h4 {
+        font-size: 1.1rem;
+        margin: 25px 0 15px 0;
+      }
+
+      p {
+        font-size: 0.95rem;
+      }
+
+      ul {
+        max-width: 300px;
+      }
+
+      ul li {
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+      }
+
+      .btn-custom {
+        padding: 12px 25px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background -->
+  <div class="gradient-bg"></div>
+
+  <!-- About Section -->
+  <section class="about-section">
+    <div class="about-container">
+      <div class="about-card">
+        <!-- Header -->
+        <div class="about-header" data-aos="fade-down">
+          <i class="bi bi-info-circle-fill about-icon"></i>
+          <h1 class="about-title">Tentang Website Ini</h1>
+          <p class="about-subtitle">
+            Platform pembelajaran modern untuk memahami dasar-dasar pengembangan web dan teknologi terkini.
+          </p>
+        </div>
+
+        <!-- Main Description -->
+        <div class="content-section" data-aos="fade-up" data-aos-delay="200">
+          <div class="section-content">
+            Website ini dikembangkan sebagai <strong>media pembelajaran interaktif</strong> yang dirancang khusus untuk memahami konsep fundamental dalam pengembangan web modern. Setiap fitur dirancang dengan pendekatan <em>hands-on learning</em> untuk memaksimalkan pemahaman praktis.
+          </div>
+        </div>
+
+        <!-- Purpose Section -->
+        <div class="content-section" data-aos="fade-up" data-aos-delay="300">
+          <h2 class="section-title">
+            <i class="bi bi-bullseye me-2"></i>Tujuan Pembelajaran
+          </h2>
+          <div class="features-grid">
+            <div class="feature-card">
+              <i class="bi bi-file-code feature-icon"></i>
+              <h3 class="feature-title">HTML Fundamental</h3>
+              <p class="feature-description">Menguasai struktur dan semantic HTML untuk membuat konten web yang terorganisir.</p>
+            </div>
+            <div class="feature-card">
+              <i class="bi bi-palette feature-icon"></i>
+              <h3 class="feature-title">CSS Styling</h3>
+              <p class="feature-description">Belajar design responsif dan modern dengan CSS dan framework terkini.</p>
+            </div>
+            <div class="feature-card">
+              <i class="bi bi-link-45deg feature-icon"></i>
+              <h3 class="feature-title">Hyperlink Navigation</h3>
+              <p class="feature-description">Memahami navigasi antar halaman dan struktur website yang efisien.</p>
+            </div>
+            <div class="feature-card">
+              <i class="bi bi-server feature-icon"></i>
+              <h3 class="feature-title">Web Deployment</h3>
+              <p class="feature-description">Praktik langsung dalam proses hosting dan deployment website.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Technology Stack -->
+        <div class="content-section" data-aos="fade-up" data-aos-delay="400">
+          <h2 class="section-title">
+            <i class="bi bi-stack me-2"></i>Teknologi yang Digunakan
+          </h2>
+          <div class="tech-stack">
+            <span class="tech-item">HTML5</span>
+            <span class="tech-item">CSS3</span>
+            <span class="tech-item">JavaScript</span>
+            <span class="tech-item">Bootstrap 5</span>
+            <span class="tech-item">Responsive Design</span>
+          </div>
+        </div>
+
+        <!-- About Creator -->
+        <div class="content-section" data-aos="fade-up" data-aos-delay="500">
+          <h2 class="section-title">
+            <i class="bi bi-person-badge me-2"></i>Tentang Pembuat
+          </h2>
+          <div class="section-content">
+            <p>
+              Saya <strong>Sri Dewi Agustin</strong>, seorang mahasiswa bersemangat dari
+              <strong>Universitas Pamulang</strong> kelas <strong>05TPLM004</strong>.
+              Website ini merupakan hasil dedikasi saya dalam <em>mata kuliah Pemrograman Web</em>
+              sebagai bukti pembelajaran dan eksplorasi dalam dunia web development.
+            </p>
+          </div>
+        </div>
+
+        <!-- Back Button -->
+        <div class="back-section" data-aos="fade-up" data-aos-delay="600">
+          <a href="index.html" class="btn-modern btn-primary-modern">
+            <i class="bi bi-house-door me-2"></i> Kembali ke Halaman Utama
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AOS Animation Script -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true,
+      mirror: false
+    });
+  </script>
+</body>
+</html>
